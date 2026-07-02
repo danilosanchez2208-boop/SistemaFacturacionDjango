@@ -1,0 +1,61 @@
+{% extends 'facturas/base.html' %}
+
+{% block contenido %}
+
+<h2 class="mb-4">Listado de Productos</h2>
+
+<a href="/productos/nuevo/" class="btn btn-primary mb-3">
+    Nuevo Producto
+</a>
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Código</th>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for producto in productos %}
+
+        <tr>
+            <td>{{ producto.id }}</td>
+            <td>{{ producto.codigo }}</td>
+            <td>{{ producto.nombre }}</td>
+            <td>${{ producto.precio }}</td>
+            <td>{{ producto.stock }}</td>
+
+            <td>
+                <a href="/productos/editar/{{ producto.id }}/" class="btn btn-warning btn-sm">
+    Editar
+</a>
+                <a href="/productos/eliminar/{{ producto.id }}/"
+   class="btn btn-danger btn-sm"
+   onclick="return confirm('¿Desea eliminar este producto?');">
+    Eliminar
+</a>
+            </td>
+        </tr>
+
+    {% empty %}
+
+        <tr>
+            <td colspan="6" class="text-center">
+                No hay productos registrados.
+            </td>
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends 'facturas/base.html' %}
+
+{% block contenido %}
+
+<h2 class="mb-4">Detalle de la Factura</h2>
+
+<div class="card mb-4">
+
+    <div class="card-body">
+
+        <h5>Número: {{ factura.numero_factura }}</h5>
+
+        <p><strong>Cliente:</strong> {{ factura.cliente.nombre }}</p>
+
+        <p><strong>Fecha:</strong> {{ factura.fecha }}</p>
+
+    </div>
+
+</div>
+
+<table class="table table-bordered">
+
+    <thead class="table-dark">
+
+        <tr>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Precio Unitario</th>
+            <th>Subtotal</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for detalle in detalles %}
+
+        <tr>
+
+            <td>{{ detalle.producto.nombre }}</td>
+
+            <td>{{ detalle.cantidad }}</td>
+
+            <td>${{ detalle.precio_unitario }}</td>
+
+            <td>${{ detalle.subtotal }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+<div class="text-end">
+
+    <h5>Subtotal: ${{ factura.subtotal }}</h5>
+
+    <h5>IVA: ${{ factura.iva }}</h5>
+
+    <h3>Total: ${{ factura.total }}</h3>
+
+</div>
+
+<a href="/facturas/" class="btn btn-secondary mt-3">
+
+    Volver
+
+</a>
+
+{% endblock %}

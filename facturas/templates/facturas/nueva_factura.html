@@ -1,0 +1,237 @@
+{% extends 'facturas/base.html' %}
+
+{% block contenido %}
+
+<h2 class="mb-4">Nueva Factura</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <div class="row">
+
+        <div class="col-md-6">
+            <label class="form-label">Cliente</label>
+            {{ formulario.cliente }}
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">Fecha</label>
+            {{ formulario.fecha }}
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h4>Agregar Producto</h4>
+
+    <div class="row">
+
+        <div class="col-md-5">
+
+            <select class="form-select" id="producto">
+
+                <option value="">
+                    Seleccione un producto
+                </option>
+
+                {% for producto in productos %}
+
+                <option
+                    value="{{ producto.id }}"
+                    data-precio="{{ producto.precio }}">
+
+                    {{ producto.nombre }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="col-md-2">
+
+            <input
+                type="number"
+                id="cantidad"
+                class="form-control"
+                placeholder="Cantidad">
+
+        </div>
+
+        <div class="col-md-2">
+
+            <button
+                type="button"
+                id="agregar"
+                class="btn btn-success">
+
+                Agregar
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <table class="table table-bordered">
+
+        <thead class="table-dark">
+
+            <tr>
+
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Precio</th>
+                <th>Subtotal</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="detalleFactura">
+
+            <tr>
+
+                <td colspan="4" class="text-center">
+                    No hay productos agregados.
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <div class="text-end">
+
+        <h5 id="subtotalTexto">
+            Subtotal: $0.00
+        </h5>
+
+        <h5 id="ivaTexto">
+            IVA: $0.00
+        </h5>
+
+        <h3 id="totalTexto">
+            Total: $0.00
+        </h3>
+
+    </div>
+
+    <input
+        type="hidden"
+        name="detalle"
+        id="detalleInput">
+
+    <button
+        type="submit"
+        class="btn btn-primary">
+
+        Guardar Factura
+
+    </button>
+
+</form>
+
+<script>
+
+let detalle = [];
+
+const botonAgregar = document.getElementById("agregar");
+const producto = document.getElementById("producto");
+const cantidad = document.getElementById("cantidad");
+const tabla = document.getElementById("detalleFactura");
+
+const subtotalTexto = document.getElementById("subtotalTexto");
+const ivaTexto = document.getElementById("ivaTexto");
+const totalTexto = document.getElementById("totalTexto");
+const detalleInput = document.getElementById("detalleInput");
+
+botonAgregar.addEventListener("click", function(){
+
+    if(producto.value==""){
+        alert("Seleccione un producto");
+        return;
+    }
+
+    if(cantidad.value=="" || cantidad.value<=0){
+        alert("Ingrese una cantidad válida");
+        return;
+    }
+
+    const opcion = producto.options[producto.selectedIndex];
+
+    const nuevoProducto = {
+
+        id: producto.value,
+        nombre: opcion.text,
+        precio: parseFloat(opcion.dataset.precio),
+        cantidad: parseInt(cantidad.value)
+
+    };
+
+    detalle.push(nuevoProducto);
+
+    actualizarTabla();
+
+    producto.selectedIndex = 0;
+    cantidad.value = "";
+
+});
+
+function actualizarTabla(){
+
+    tabla.innerHTML="";
+
+    let subtotal = 0;
+
+    detalle.forEach(function(item){
+
+        const fila = document.createElement("tr");
+
+        const subtotalProducto = item.precio * item.cantidad;
+
+        subtotal += subtotalProducto;
+
+        fila.innerHTML = `
+            <td>${item.nombre}</td>
+            <td>${item.cantidad}</td>
+            <td>$${item.precio.toFixed(2)}</td>
+            <td>$${subtotalProducto.toFixed(2)}</td>
+        `;
+
+        tabla.appendChild(fila);
+
+    });
+
+    if(detalle.length==0){
+
+        tabla.innerHTML = `
+        <tr>
+            <td colspan="4" class="text-center">
+                No hay productos agregados.
+            </td>
+        </tr>
+        `;
+
+    }
+
+    let iva = subtotal * 0.19;
+    let total = subtotal + iva;
+
+    subtotalTexto.innerHTML = "Subtotal: $" + subtotal.toFixed(2);
+    ivaTexto.innerHTML = "IVA: $" + iva.toFixed(2);
+    totalTexto.innerHTML = "Total: $" + total.toFixed(2);
+
+    detalleInput.value = JSON.stringify(detalle);
+
+}
+
+</script>
+
+{% endblock %}

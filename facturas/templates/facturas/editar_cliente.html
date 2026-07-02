@@ -1,0 +1,23 @@
+{% extends 'facturas/base.html' %}
+
+{% block contenido %}
+
+<h2 class="mb-4">Editar Cliente</h2>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    {{ formulario.as_p }}
+
+    <button type="submit" class="btn btn-warning">
+        Actualizar
+    </button>
+
+    <a href="/clientes/" class="btn btn-secondary">
+        Cancelar
+    </a>
+
+</form>
+
+{% endblock %}
