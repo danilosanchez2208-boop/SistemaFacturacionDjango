@@ -39,5 +39,5 @@ class DetalleFactura(models.Model):
     precio_unitario = models.DecimalField(max_digits=10, decimal_places=2)
     subtotal = models.DecimalField(max_digits=10, decimal_places=2)
 
-    def __str__(self):
-        return f"{self.factura.numero_factura} - {self.producto.nombre}"
+def __str__(self):
+    return str(self.factura)

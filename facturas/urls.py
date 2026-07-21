@@ -22,4 +22,33 @@ urlpatterns = [
 
     # NUEVA RUTA
     path('facturas/<int:id>/', views.detalle_factura, name='detalle_factura'),
+
+    path("api/productos/", views.api_productos),
+
+    # API PRODUCTOS
+
+path("api/productos/<int:id>/", views.api_producto),
+
+path("api/productos/crear/", views.api_crear_producto),
+
+path("api/productos/editar/<int:id>/", views.api_actualizar_producto),
+
+path("api/productos/eliminar/<int:id>/", views.api_eliminar_producto),
+
+
+# API CLIENTES
+
+path("api/clientes/", views.api_clientes),
+path("api/clientes/<int:id>/", views.api_cliente),
+path("api/clientes/crear/", views.api_crear_cliente),
+path("api/clientes/editar/<int:id>/", views.api_actualizar_cliente),
+path("api/clientes/eliminar/<int:id>/", views.api_eliminar_cliente),
+
+# API Facturas
+path("api/facturas/", views.api_facturas),
+path("api/facturas/<int:id>/", views.api_factura),
+path("api/facturas/crear/", views.api_crear_factura),
+path("api/facturas/editar/<int:id>/", views.api_actualizar_factura),
+path("api/facturas/eliminar/<int:id>/", views.api_eliminar_factura),
+
 ]
